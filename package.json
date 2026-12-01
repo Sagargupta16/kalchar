@@ -4,7 +4,7 @@
 	"private": true,
 	"description": "Portfolio site for Megha Seth, traditional folk artist.",
 	"license": "UNLICENSED",
-	"packageManager": "pnpm@12.16.1",
+	"packageManager": "pnpm@12.23.0",
 	"engines": {
 		"node": ">=22"
 	},
@@ -60,7 +60,7 @@
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.0",
 		"@biomejs/biome": "^2.6.2",
-		"@electric-sql/pglite": "^0.5.11",
+		"@electric-sql/pglite": "^0.6.0",
 		"@playwright/test": "^1.64.1",
 		"@tailwindcss/postcss": "^4.3.3",
 		"@types/node": "^26.0.0",
