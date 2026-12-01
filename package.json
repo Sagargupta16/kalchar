@@ -4,7 +4,7 @@
 	"private": true,
 	"description": "Portfolio site for Megha Seth, traditional folk artist.",
 	"license": "UNLICENSED",
-	"packageManager": "pnpm@12.23.0",
+	"packageManager": "pnpm@12.25.1",
 	"engines": {
 		"node": ">=22"
 	},
