@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [SemVer](https://semver.org/). Bump rules live in [`CLAUDE.md`](CLAUDE.md).
 
+## 1.42.2 (2026-12-22)
+
+### Security
+
+- **Next.js 16.4.3 to 16.4.5**, for 7 moderate advisories: cached data leaking between visitors or root params, response injection when a self-hosted app forwards fetched responses, an SVG check bypass in the image optimizer, and an HttpOnly cookie exposed on Edge routes.
+- **vite 8.3.5 to 8.4.4** (development only, through vitest) for a critical advisory: code execution on a dev server exposed to the network. **semver 7.8.5 to 7.8.6** for a regular expression denial of service, which was failing `pnpm audit` in CI.
+- `ws` is gone from the lockfile. It came only through `@libsql/client`, an optional peer of `drizzle-orm` that nothing here imports.
+
+### Changed
+
+- pnpm 12.16.1 to 12.25.1, `@electric-sql/pglite` 0.5 to 0.6 (tests), `actions/setup-node` 7.2.0, and the migration check in CI runs on PostgreSQL 19 instead of 18.
+
 ## 1.42.1 (2026-11-26)
 
 ### Changed
@@ -17,7 +29,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Changed
 
 - **pnpm 12 and Node 26.** `packageManager` moves from pnpm 10.34.9 to 12.16.1, `.nvmrc` from Node 24 to 26 (CI already ran 26), and `@types/node` to 26. pnpm 12 fails the install when a dependency's build script is skipped (`ERR_PNPM_IGNORED_BUILDS` on esbuild 0.28.2), so `pnpm-workspace.yaml` now allows esbuild's postinstall through `allowBuilds`.
-- The nanoid override for GHSA-2v37-7h3g-55p8 resolves to nanoid 6 instead of 3.x. nanoid 4+ is ESM-only, and postcss loads it with `require()`, which Node 26 supports.
+- The nanoid override for GHSA-2v37-7h3g-55p8 now allows up to nanoid 6 (`<7`, was `<4`). The lockfile still resolves nanoid 3.3.20.
 
 ### Documentation
 
