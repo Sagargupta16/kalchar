@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [SemVer](https://semver.org/). Bump rules live in [`CLAUDE.md`](CLAUDE.md).
 
+## 1.42.3 (2026-12-29)
+
+### Changed
+
+- `CLAUDE.md` states three rules that lived only in private notes: the footer's bottom strip stays, motion is visible by default, and how Instagram posts become artworks. Its header no longer sends readers to files outside the repo. No app change.
+
 ## 1.42.2 (2026-12-22)
 
 ### Security

@@ -2,13 +2,7 @@
 
 Guidance for Claude Code (claude.ai/code) when working in this repository.
 
-> This file stacks on top of the workspace root at `C:\Code\GitHub\`:
-> - Root [`CLAUDE.md`](../../CLAUDE.md) -- voice, rules, routing map, references, skills, slash commands, conventions.
-> - Root [`MEMORY.md`](../../MEMORY.md) -- live facts across repos.
-> - Root [`STATUS.md`](../../STATUS.md) -- live PR/CI/security dashboard.
-> - [`.claude/resources/`](../../.claude/resources/README.md) -- deep reference for collaboration, workflow, git, OSS, debugging, voice.
->
-> Read those first. The guidance below only adds **repo-specific context** -- it does not override anything in the root.
+> This file stacks on top of the workspace root `CLAUDE.md`, which loads by itself. It holds only what is specific to this repo.
 
 ## Project
 
@@ -75,6 +69,12 @@ No fixed visual or motion rules (removed 2026-09-26). Design direction is open: 
 - **URLs from one place.** `lib/site-config.ts` exports `siteConfig.url` / `prodUrl`.
 - **500-line file ceiling.** Split before committing: extract sub-component, lift styles, pull data into JSON.
 - **Data files at repo root** (`data/`). Not under `src/`.
+
+### Rules the owner had to repeat
+
+- **The footer's bottom strip stays in any rework:** copyright, the admin link and the "Developed by" credit. It was dropped twice and asked back.
+- **Motion is visible by default.** Never add a `prefers-reduced-motion` gate that hides it. If the site looks static, check the OS setting before calling it a bug.
+- **Instagram imports:** each artwork once, with its single best photo chosen by eye. Only her own work (check the caption), no event whose only image is a reel cover or a text slide, and every import starts as not for sale.
 
 ### Workflow
 
