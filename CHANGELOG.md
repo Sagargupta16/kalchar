@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [SemVer](https://semver.org/). Bump rules live in [`CLAUDE.md`](CLAUDE.md).
 
+## 1.42.4 (2026-12-29)
+
+### Changed
+
+- `CLAUDE.md` keeps only what the code does not show and corrects three statements: some admin actions check the session themselves instead of going through `runAdminAction`, writes query the database outside `lib/data.ts`, and motion does not follow the OS setting. No app change.
+
 ## 1.42.3 (2026-12-29)
 
 ### Changed
