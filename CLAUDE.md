@@ -20,7 +20,7 @@ pnpm test:e2e:fixtures   # browser suite as CI runs it, no secrets; slow, CI spl
 pnpm health              # read-only check of the production site
 ```
 
-- Treat `.env.local` as production: its `DATABASE_URL` is the live Neon branch (noted 2026-10-24). Saving in `/admin` under `pnpm dev`, `db:migrate`, `db:seed` or a script writes to the live catalog. `db:images` overwrites seed image keys in the bucket it points at, so treat that as live too. Use `dev:preview` to look at UI.
+- Treat a local `.env.local` as production: saving in `/admin` under `pnpm dev`, `db:migrate`, `db:seed`, `db:images` and the scripts write to whatever it points at. Use `dev:preview` to look at UI.
 - `db:push` is for a throwaway database only. A schema change is a committed SQL migration (`pnpm db:generate`), and `db:seed` is a one-time bootstrap that refuses a populated database.
 
 ## Deploy
