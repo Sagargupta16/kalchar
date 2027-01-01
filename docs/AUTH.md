@@ -7,7 +7,7 @@ Google OAuth through Auth.js identifies a visitor. Current membership in the Pos
 | Boundary | Responsibility |
 | --- | --- |
 | [proxy.ts](../proxy.ts) | Route signed-out admin requests to login. It is not the only protection for server actions or private reads. |
-| [auth.ts](../auth.ts) | Google-only sign-in, account chooser, and allowlist lookup before issuing a session. |
+| [auth.ts](../auth.ts) | Google-only sign-in, account chooser, and allowlist lookup of the verified Google email before issuing a session. |
 | [lib/admin-auth.ts](../lib/admin-auth.ts) | `getAdminAccess` resolves the session and current membership, cached within one request. `requireAdminPage` redirects denied requests before page reads; `requireMaintainer` rejects unauthorized private operations. |
 | [lib/data.ts](../lib/data.ts) | Private lead and maintainer accessors guard their own reads. Public catalog accessors do not expose those private collections. |
 | `app/admin/*-actions.ts` and `actions.ts` | Each management mutation re-checks current membership before touching Neon or R2. |

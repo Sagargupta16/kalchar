@@ -104,7 +104,8 @@ export function leadReplyLinks(lead: Lead, siteName: string): LeadReplyLink[] {
 		links.push({
 			kind: "email",
 			label: "Email",
-			href: `mailto:${email}?${params}`,
+			// The address is visitor text: escape all of it except the "@".
+			href: `mailto:${encodeURIComponent(email).replace("%40", "@")}?${params}`,
 			external: false,
 		});
 	}
