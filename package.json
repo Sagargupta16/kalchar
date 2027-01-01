@@ -48,7 +48,7 @@
 		"drizzle-orm": "^0.45.4",
 		"lenis": "^1.3.27",
 		"lucide-react": "^1.61.0",
-		"motion": "^14.6.0",
+		"motion": "^15.0.0",
 		"next": "^16.4.3",
 		"next-auth": "5.0.0-beta.32",
 		"react": "^19.3.1",
