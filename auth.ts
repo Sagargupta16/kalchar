@@ -39,9 +39,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 	callbacks: {
 		async signIn({ profile }) {
 			// Explicit deny when the provider returns no email (scope change,
-			// provider quirk) -- never let that case reach the roster lookup.
+			// provider quirk) or one Google has not verified -- never let those
+			// cases reach the roster lookup.
 			const email = profile?.email;
-			if (!email) return false;
+			if (!email || !profile?.email_verified) return false;
 			return await isMaintainer(email);
 		},
 	},

@@ -77,6 +77,13 @@ describe("leadReplyLinks", () => {
 			/^mailto:priya@example\.com\?subject=Your\+Kalchar\+by\+Megha\+custom-order\+enquiry&body=/,
 		);
 	});
+	it("keeps mail headers typed after the address out of the reply link", () => {
+		const contact = "priya@example.com?bcc=other%40example.net&body=Hi&x=";
+		const [link] = leadReplyLinks(lead({ contact }), "Kalchar");
+		const params = new URL(link!.href).searchParams;
+		expect([...params.keys()]).toEqual(["subject", "body"]);
+		expect(params.get("subject")).toBe("Your Kalchar custom-order enquiry");
+	});
 	it("keeps international WhatsApp and call destinations when an email is also supplied", () => {
 		const links = leadReplyLinks(lead({ contact: "mira@example.com or +65 8123 4567" }), "Kalchar");
 		expect(new URL(links[0]!.href).pathname).toBe("/6581234567");

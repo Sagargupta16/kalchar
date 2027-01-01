@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [SemVer](https://semver.org/). Bump rules live in [`CLAUDE.md`](CLAUDE.md).
 
+## 1.42.5 (2027-01-01)
+
+### Security
+
+- The admin sign-in accepts only an email address Google has verified, before it looks at the maintainer list.
+- The Email reply link of an enquiry escapes the address the visitor typed.
+
+### Documentation
+
+- 89 links in this changelog to files that were removed later are plain code text now.
+
 ## 1.42.4 (2026-12-29)
 
 ### Changed
@@ -698,7 +709,7 @@ Clean-code pass across the codebase: no behavior change, no user-facing copy cha
 
 - **Admin action helpers** ([app/admin/actions.ts](app/admin/actions.ts)) -- extracted `getNextOrder()` (replaced four copies of the `reduce(max) + 1` order logic) and `formString()` (replaced two duplicated FormData-reading closures).
 - **`useAdminAction` hook** ([app/admin/_components/use-admin-action.ts](app/admin/_components/use-admin-action.ts)) -- four admin managers (category, workshop, preset, maintainer) shared an identical `run(fn, after?)` transition wrapper plus `pending`/`err`/`useRouter` wiring; lifted into one hook. The saved-badge timeout (`SAVED_BADGE_DURATION_MS`) is now a shared named constant across those four plus the artwork grid.
-- **`AccentRule` component** ([components/ui/accent-rule.tsx](components/ui/accent-rule.tsx)) -- the decorative eyebrow rule (`h-px w-5 bg-(--section-accent)`) was duplicated across nine call sites (teasers, page-header, section-shell, contact + custom-orders pages); collapsed into one always-`aria-hidden` primitive.
+- **`AccentRule` component** (`components/ui/accent-rule.tsx`) -- the decorative eyebrow rule (`h-px w-5 bg-(--section-accent)`) was duplicated across nine call sites (teasers, page-header, section-shell, contact + custom-orders pages); collapsed into one always-`aria-hidden` primitive.
 - **Named magic numbers** -- bare timing/threshold literals given intent-revealing names: hero shuffle delay, Lenis idle fallback, lightbox swipe threshold, custom-order submit reset, reveal stagger step/cap, back-to-top reveal ratio, image settle style, palette distance thresholds, detail/OG image widths, browser theme colors, and page slice counts.
 - **Clearer page locals** ([app/about](app/about/page.tsx), [workshops](app/workshops/page.tsx), [contact](app/contact/page.tsx), [custom-orders](app/custom-orders/page.tsx)) -- cryptic section-copy variables (`a`/`w`/`c`/`co`) renamed to `about`/`workshopsCopy`/`contactCopy`/`customOrders`.
 - **Shared `artworkAlt()`** ([app/work/[slug]/page.tsx](app/work/[slug]/page.tsx)) -- the fallback alt-text template was duplicated between metadata and the `<img>`; single-sourced.
@@ -716,7 +727,7 @@ Footer + CTA affordance pass, WhatsApp contact update, and two layout bug fixes.
 
 - **WhatsApp Business number + catalogue** ([data/site.json](data/site.json), [lib/types.ts](lib/types.ts)) -- the contact number moved to Megha's WhatsApp Business line (`+91 87963 16773`); single-sourced in `site.json`, so every deep link (hero, teasers, artwork "buy", workshops enquiry, footer) updated through the data seam. Added an optional `catalog` field on `ContactChannel` carrying the `wa.me/c/...` catalogue link, surfaced as a "Shop on WhatsApp" CTA on the work page header and a "Browse the WhatsApp catalogue" CTA on the contact page.
 - **Floating back-to-top** ([components/layout/back-to-top.tsx](components/layout/back-to-top.tsx), [app/layout.tsx](app/layout.tsx)) -- the footer "back to top" link became a bottom-right floating affordance that reveals after about one viewport of scroll, reachable from anywhere on a long page. Self-hides on `/admin`; reduced-motion gets an instant jump.
-- **Shared `usePrefersReducedMotion` hook** ([lib/hooks/use-prefers-reduced-motion.ts](lib/hooks/use-prefers-reduced-motion.ts)) -- extracted from two copies (art-image, back-to-top) into one reactive hook, removing a code duplication.
+- **Shared `usePrefersReducedMotion` hook** (`lib/hooks/use-prefers-reduced-motion.ts`) -- extracted from two copies (art-image, back-to-top) into one reactive hook, removing a code duplication.
 - **`HideOnAdmin` chrome gate** ([components/layout/hide-on-admin.tsx](components/layout/hide-on-admin.tsx)) -- the marketing footer no longer renders on `/admin` (it was stacking on top of the admin bottom tab bar). The top navbar still renders everywhere.
 
 ### Changed
@@ -757,7 +768,7 @@ Icon and affordance pass. A multi-region survey (icon inventory + opportunities)
 
 ### Changed
 
-- **Consistent arrow hover-slide** ([components/home/section-shell.tsx](components/home/section-shell.tsx), [workshops-teaser.tsx](components/home/workshops-teaser.tsx), [custom-orders-teaser.tsx](components/home/custom-orders-teaser.tsx), [contact-teaser.tsx](components/home/contact-teaser.tsx)) -- every "see all"/"open the brief" link's trailing arrow now slides on hover (named `--duration-base` + `ease-out-soft`), propagating the pattern already used on the contact channel cards.
+- **Consistent arrow hover-slide** (`components/home/section-shell.tsx`, [workshops-teaser.tsx](components/home/workshops-teaser.tsx), [custom-orders-teaser.tsx](components/home/custom-orders-teaser.tsx), [contact-teaser.tsx](components/home/contact-teaser.tsx)) -- every "see all"/"open the brief" link's trailing arrow now slides on hover (named `--duration-base` + `ease-out-soft`), propagating the pattern already used on the contact channel cards.
 - **Directional icons on wayfinding buttons** ([app/not-found.tsx](app/not-found.tsx), [app/login/page.tsx](app/login/page.tsx), [app/contact/page.tsx](app/contact/page.tsx)) -- 404 "Browse the work"/"Back to home", login "Back to site", and the contact "Start a brief" CTA gain leading/trailing arrows with the house hover-slide.
 
 ## 1.20.3 (2026-06-05)
@@ -855,18 +866,18 @@ Engineering docs suite, cleanup of the retired static-export pipeline, and a ful
 
 ## 1.17.0 (2026-06-04)
 
-Mobile smoothness pass. The site felt janky/"hangy" on phones; the cause was the JS/animation layer (not image bytes, which already ship as optimized `_opt/` AVIF/WebP variants). Pointer-only flourishes are now gated to fine pointers so touch devices get clean native behaviour, and the iOS drawer scroll-lock is fixed. Captured in [ROADMAP.md](ROADMAP.md).
+Mobile smoothness pass. The site felt janky/"hangy" on phones; the cause was the JS/animation layer (not image bytes, which already ship as optimized `_opt/` AVIF/WebP variants). Pointer-only flourishes are now gated to fine pointers so touch devices get clean native behaviour, and the iOS drawer scroll-lock is fixed. Captured in `ROADMAP.md`.
 
 ### Added
 
-- **`useFinePointer` hook** ([lib/hooks/use-fine-pointer.ts](lib/hooks/use-fine-pointer.ts)) -- reports `(hover: hover) and (pointer: fine)`, SSR-safe (starts `false`, reads in an effect). Pairs with `usePrefersReducedMotion` to gate pointer-only animation at the source.
+- **`useFinePointer` hook** (`lib/hooks/use-fine-pointer.ts`) -- reports `(hover: hover) and (pointer: fine)`, SSR-safe (starts `false`, reads in an effect). Pairs with `usePrefersReducedMotion` to gate pointer-only animation at the source.
 
 ### Changed
 
 - **Smooth-scroll is desktop-only now** ([components/motion/smooth-scroll.tsx](components/motion/smooth-scroll.tsx)) -- Lenis bails out on touch devices. Intercepting touch scroll with JS easing fought iOS Safari's native momentum/rubber-band, the main cause of the janky feel. Phones get native scroll; mouse/trackpad keep the glide.
 - **3D card tilt + glare gated to fine pointers** ([components/gallery/artwork-card.tsx](components/gallery/artwork-card.tsx)) -- the `/work` grid ran four springs per card across ~21 cards; reacting to touch-move stuttered scroll. Touch devices get the static card (plus `touch-action: manipulation`). Desktop tilt unchanged.
-- **InkSplash wash freezes on touch** ([components/decor/ink-splash.tsx](components/decor/ink-splash.tsx)) -- animating `rx/ry/cx/cy` under `feGaussianBlur` re-rasterizes the blur every frame, expensive on mobile GPUs. The static wash still reads as watercolor; the breathing loop is now fine-pointer + motion-allowed only.
-- **Hero character entrance is quicker** ([components/motion/split-text.tsx](components/motion/split-text.tsx)) -- per-character stagger 12ms -> 8ms, so a typical lead lands inside ~1s instead of ~1.5s.
+- **InkSplash wash freezes on touch** (`components/decor/ink-splash.tsx`) -- animating `rx/ry/cx/cy` under `feGaussianBlur` re-rasterizes the blur every frame, expensive on mobile GPUs. The static wash still reads as watercolor; the breathing loop is now fine-pointer + motion-allowed only.
+- **Hero character entrance is quicker** (`components/motion/split-text.tsx`) -- per-character stagger 12ms -> 8ms, so a typical lead lands inside ~1s instead of ~1.5s.
 
 ### Fixed
 
@@ -897,14 +908,14 @@ A-to-z audit pass: two production-breaking bugs fixed, reduced-motion holes clos
 ### Fixed
 
 - **Lightbox no longer 404s in production** ([components/gallery/artwork-lightbox.tsx](components/gallery/artwork-lightbox.tsx)) -- the viewer loaded the raw master at `/artworks/<image>`, but `prune-build.mjs` deletes `out/artworks/` from the deploy, so every lightbox image was broken on the live site. It now renders a `<picture>` over the surviving `_opt/` variants (AVIF/WebP at 1600w + master-width mozjpeg fallback), deriving the slug the same way [art-image.tsx](components/gallery/art-image.tsx) does, with an `onError` that drops to the master JPG if a variant is missing.
-- **Every width tier is now emitted for narrow masters** ([scripts/optimize-images.mjs](scripts/optimize-images.mjs)) -- the optimizer skipped any width wider than the master (`if (w > srcWidth) continue`), so the two masters under 1600px (`gond-camel` 1504w, `tree-with-figures` 1441w) never got `-1600` variants. Both the lightbox (`-1600` direct) and `art-image`'s srcset reference fixed filenames, and a `<picture>` 404s rather than falling back, so those two pieces rendered broken. Now every tier is written, capped at master width by `withoutEnlargement` (no upscaling). Verified against a built `out/`: all 13 referenced variants exist for all 21 pieces.
+- **Every width tier is now emitted for narrow masters** (`scripts/optimize-images.mjs`) -- the optimizer skipped any width wider than the master (`if (w > srcWidth) continue`), so the two masters under 1600px (`gond-camel` 1504w, `tree-with-figures` 1441w) never got `-1600` variants. Both the lightbox (`-1600` direct) and `art-image`'s srcset reference fixed filenames, and a `<picture>` 404s rather than falling back, so those two pieces rendered broken. Now every tier is written, capped at master width by `withoutEnlargement` (no upscaling). Verified against a built `out/`: all 13 referenced variants exist for all 21 pieces.
 - **3D card tilt now has a vanishing point** ([components/gallery/artwork-card.tsx](components/gallery/artwork-card.tsx)) -- the perspective wrapper used `perspective-1000`, which compiles to no CSS in Tailwind 4, so the `rotateX/rotateY` springs rendered flat. Changed to `perspective-[1000px]`.
-- **`prune-build` reports the real freed size** ([scripts/prune-build.mjs](scripts/prune-build.mjs)) -- it logged `stat(dir).size` (~0) as MB freed; now sums file sizes recursively (reports ~27 MB).
+- **`prune-build` reports the real freed size** (`scripts/prune-build.mjs`) -- it logged `stat(dir).size` (~0) as MB freed; now sums file sizes recursively (reports ~27 MB).
 
 ### Changed
 
 - **Reduced-motion now covers the whole motion surface.** Gated the card tilt + glare and the InkSplash "breathing" wash behind `usePrefersReducedMotion()` -- Motion's library-level `reducedMotion="user"` does not neutralize raw `useSpring` transforms or animated SVG `rx/ry` attributes, so these looped/tilted for reduced-motion users. Added a `prefers-reduced-motion` guard to the `.gold-shimmer` utility too ([app/globals.css](app/globals.css)).
-- **JPEG fallback is now responsive** ([scripts/optimize-images.mjs](scripts/optimize-images.mjs), [components/gallery/art-image.tsx](components/gallery/art-image.tsx)) -- per-width mozjpeg variants (400/800/1200/1600) emitted and served via an `image/jpeg <source>` srcset, so browsers without AVIF/WebP no longer download a master-width JPG into a phone cell. Dropped the redundant encode-to-buffer-then-re-encode round-trip in the optimizer.
+- **JPEG fallback is now responsive** (`scripts/optimize-images.mjs`, [components/gallery/art-image.tsx](components/gallery/art-image.tsx)) -- per-width mozjpeg variants (400/800/1200/1600) emitted and served via an `image/jpeg <source>` srcset, so browsers without AVIF/WebP no longer download a master-width JPG into a phone cell. Dropped the redundant encode-to-buffer-then-re-encode round-trip in the optimizer.
 - **Lightbox is now an accessible dialog** -- added `role="dialog"` + `aria-modal` + `aria-labelledby`, a Tab focus trap, and focus restoration to the trigger on close. Fixed the no-op `AnimatePresence` (the conditional child now lives inside it, keyed by slug, so exit animations play). The enquiry CTA color is tokenized (`bg-accent`) so it follows dark mode; the gallery card gold borders use a new `--color-gold-leaf` token.
 - **Lightbox prev/next works from the grid** -- cards now pass their sibling set (the filtered `/work` grid or a home rail) into `openLightbox`, so arrow keys and the prev/next buttons sweep the collection instead of opening single-item.
 - **Home page split under the 500-line ceiling** -- `app/page.tsx` (690 lines) broke into `components/home/` (hero, section-shell, about/workshops/custom-orders/contact teasers); the route is now ~135 lines. Selected Work prioritizes the first 3 cards (was 1) to match the desktop 3-col LCP.
@@ -932,11 +943,11 @@ Bespoke motion pass on the gallery surface. Cards now tilt in 3D under the curso
 
 ### Changed
 
-- **Ink-splash blooms now breathe** ([components/decor/ink-splash.tsx](components/decor/ink-splash.tsx)) -- all wash ellipses converted to `motion.ellipse` with prime-ish 14-20s loop durations on `rx/ry/cx/cy`. Ellipses never pulse in sync, so the watercolor reads as organic rather than throbbing. Gaussian-blur filter still does the feathering; only the underlying shape values animate.
+- **Ink-splash blooms now breathe** (`components/decor/ink-splash.tsx`) -- all wash ellipses converted to `motion.ellipse` with prime-ish 14-20s loop durations on `rx/ry/cx/cy`. Ellipses never pulse in sync, so the watercolor reads as organic rather than throbbing. Gaussian-blur filter still does the feathering; only the underlying shape values animate.
 
 ### Removed
 
-- **Custom cursor** -- an earlier draft on this branch ([components/ui/custom-cursor.tsx](components/ui/custom-cursor.tsx)) added a two-spring gold-leaf cursor with hover-detection. Even with damping 45 / stiffness 400 it added perceptible lag versus the OS pointer, which is the wrong tradeoff on a gallery site where visitors are scanning many cards. Reverted and re-banned in `MEMORY.md` motion-exclusions.
+- **Custom cursor** -- an earlier draft on this branch (`components/ui/custom-cursor.tsx`) added a two-spring gold-leaf cursor with hover-detection. Even with damping 45 / stiffness 400 it added perceptible lag versus the OS pointer, which is the wrong tradeoff on a gallery site where visitors are scanning many cards. Reverted and re-banned in `MEMORY.md` motion-exclusions.
 
 ## 1.13.0 (2026-05-25)
 
@@ -945,7 +956,7 @@ Build-time image pipeline. Originals stay pristine in the repo as the single sou
 ### Added
 
 - **Real `scripts/optimize-images.mjs`** -- replaces the stub. Reads each `public/artworks/<slug>.jpg` master and emits AVIF + WebP variants at 400 / 800 / 1200 / 1600 widths, plus a mozjpeg-encoded JPG fallback at master width, into `public/_opt/artworks/`. Idempotent (mtime-cached), strips EXIF + ICC, honors EXIF orientation. Tuned for hand-painted folk art (AVIF q60, WebP q72, JPG q82 mozjpeg). 21 sources -> 168 variants in ~80s cold, ~7s warm.
-- **Post-build prune** ([scripts/prune-build.mjs](scripts/prune-build.mjs)) -- after `next build` writes to `out/`, deletes `out/artworks/` (the raw masters Next copied through `public/`). Refuses to delete if `out/_opt/artworks/` is missing -- bails loudly so a missing fallback never reaches deploy. The repo's `public/artworks/` stays untouched.
+- **Post-build prune** (`scripts/prune-build.mjs`) -- after `next build` writes to `out/`, deletes `out/artworks/` (the raw masters Next copied through `public/`). Refuses to delete if `out/_opt/artworks/` is missing -- bails loudly so a missing fallback never reaches deploy. The repo's `public/artworks/` stays untouched.
 
 ### Changed
 
@@ -997,7 +1008,7 @@ Audit-pass polish. After 1.11.0 shipped, an a-to-z code review surfaced a handfu
 - **WhatsApp message templates drop "Megha" from the salutation.** [lib/whatsapp.ts](lib/whatsapp.ts) (buy + custom-order) and [app/workshops/page.tsx](app/workshops/page.tsx) (per-workshop enquire) now open with `Hi, I'd like to ...` instead of `Hi Megha, I'd like to ...`. Matches the plural-voice page copy ("we'll get back to you") so the visitor's reading register and their pre-filled draft register stay aligned.
 - **Footer wordmark** ([components/layout/site-footer.tsx](components/layout/site-footer.tsx)) -- removes the `tracking-tight` Tailwind utility (which silently overrode the `--tracking-display` token), bumps to `text-3xl` / `sm:text-[2rem]` with `leading-none`, and switches the location line to a `t-meta`-style `uppercase tracking-meta` micro-line so the brand block reads as three deliberate weights (display word / body tagline / meta location) instead of three same-size lines.
 - **Footer copyright bar** -- bumps the "Site by Sagar Gupta" attribution to `text-[0.65rem]` + `opacity-50` so it sits visibly below the legal line in the visual hierarchy. Same content, clearer intent.
-- **`cn()` adoption.** [components/decor/brush-stroke.tsx](components/decor/brush-stroke.tsx), [components/decor/motif-eyebrow.tsx](components/decor/motif-eyebrow.tsx), and [components/gallery/chromacard.tsx](components/gallery/chromacard.tsx) now compose className strings with `cn()` from `@/lib/utils` instead of template-literal concat with `.trim()` / fallback empty strings. Same output, but the helper handles falsy guards consistently and matches the rest of the codebase.
+- **`cn()` adoption.** `components/decor/brush-stroke.tsx`, `components/decor/motif-eyebrow.tsx`, and [components/gallery/chromacard.tsx](components/gallery/chromacard.tsx) now compose className strings with `cn()` from `@/lib/utils` instead of template-literal concat with `.trim()` / fallback empty strings. Same output, but the helper handles falsy guards consistently and matches the rest of the codebase.
 
 ### Fixed
 
@@ -1034,7 +1045,7 @@ Single-pager. Most arrivals are WhatsApp / Instagram link-taps -- a flat short h
 ### Changed
 
 - **Home page tree is now 7 sections** -- Hero / Marquee / 01 Selected work / 02 Available now / 03 About teaser / 04 Workshops teaser / 05 Custom orders teaser / 06 Contact teaser. Replaces the 5-section flow that ended at "Workshops + Custom Orders CTAs" with no contact path inline.
-- **`CtaPair` removed.** The two-card Workshops + Custom Orders block on the home page is replaced by the three full teaser sections above; the same destinations are still reachable from header nav, the new in-page links, and the footer. Section composition lock in [MEMORY.md](MEMORY.md) updated.
+- **`CtaPair` removed.** The two-card Workshops + Custom Orders block on the home page is replaced by the three full teaser sections above; the same destinations are still reachable from header nav, the new in-page links, and the footer. Section composition lock in `MEMORY.md` updated.
 
 ## 1.9.0 (2026-05-25)
 
@@ -1042,8 +1053,8 @@ Painterly register, take two. The 1.8.0 layer landed but read too quiet on the c
 
 ### Added
 
-- **`InkSplash`** ([components/decor/ink-splash.tsx](components/decor/ink-splash.tsx)) -- watercolor wash. Several overlapping coloured ellipses passed through one `feGaussianBlur` filter so the edges feather outward like wet paint on cream paper, plus a hand-placed scatter of crisp splatter dots OUTSIDE the filter so they stay sharp like a brush flick. `mix-blend-multiply` (light) / `mix-blend-screen` (dark) so the wash composites correctly on the cream / ink ground. Props: `tone` (defaults to `--section-accent`), optional `tone2` for two-pigment bleed (used on the home hero: terracotta blooming into marigold), `align="left" | "right"`, `density="subtle" | "rich"`. Page headers all use the same composition (top-right, density="subtle", route's `--section-accent`); only the home hero gets the rich variant + tone2 blend. Replaces the first-pass blob, which read as a flat coloured shape rather than paint.
-- **`BrushStroke`** ([components/decor/brush-stroke.tsx](components/decor/brush-stroke.tsx)) -- long curved horizontal sweep in `--section-accent` that draws in like a fresh brush stroke when scrolled into view (1.2s `pathLength` reveal + a thinner trailing wisp at 0.4s delay for bristle-drag feel). Used as the underline beneath every page H1 and section H2, replacing the implicit underline. Reduced-motion is handled by the global `MotionConfig reducedMotion="user"` so no SSR/CSR mismatch (lesson from `MotifEyebrow`).
+- **`InkSplash`** (`components/decor/ink-splash.tsx`) -- watercolor wash. Several overlapping coloured ellipses passed through one `feGaussianBlur` filter so the edges feather outward like wet paint on cream paper, plus a hand-placed scatter of crisp splatter dots OUTSIDE the filter so they stay sharp like a brush flick. `mix-blend-multiply` (light) / `mix-blend-screen` (dark) so the wash composites correctly on the cream / ink ground. Props: `tone` (defaults to `--section-accent`), optional `tone2` for two-pigment bleed (used on the home hero: terracotta blooming into marigold), `align="left" | "right"`, `density="subtle" | "rich"`. Page headers all use the same composition (top-right, density="subtle", route's `--section-accent`); only the home hero gets the rich variant + tone2 blend. Replaces the first-pass blob, which read as a flat coloured shape rather than paint.
+- **`BrushStroke`** (`components/decor/brush-stroke.tsx`) -- long curved horizontal sweep in `--section-accent` that draws in like a fresh brush stroke when scrolled into view (1.2s `pathLength` reveal + a thinner trailing wisp at 0.4s delay for bristle-drag feel). Used as the underline beneath every page H1 and section H2, replacing the implicit underline. Reduced-motion is handled by the global `MotionConfig reducedMotion="user"` so no SSR/CSR mismatch (lesson from `MotifEyebrow`).
 
 ### Changed
 
@@ -1065,8 +1076,8 @@ Painterly register, take one. The site was type + photos on flat cream -- no gra
 
 - **`PaperGrain`** ([components/decor/paper-grain.tsx](components/decor/paper-grain.tsx)) -- inline SVG `feTurbulence` layer fixed to the viewport at low opacity, blended `multiply` on light mode and `overlay` on dark mode. The site now reads as warm cream paper instead of flat digital cream. ~600 bytes; no JS, no animation, no listener.
 - **`PigmentWash`** ([components/decor/pigment-wash.tsx](components/decor/pigment-wash.tsx)) -- soft radial-gradient backdrop in the page's `--section-accent`, painted into the top of each route's `<main>`. Two stacked gradients (centre dome + off-axis bloom) at 12-18% pigment opacity. Each route already sets its own pigment, so /work glows ruby, /about glows marigold, /workshops glows pichwai, /custom-orders glows vermillion, /contact glows peacock, and the home About teaser glows marigold. CSS-only, uses `color-mix(in oklch, ...)` for clean blending against the cream ground.
-- **Folk-art motif library** ([components/decor/motifs/index.tsx](components/decor/motifs/index.tsx)) -- seven single-stroke line-art SVG motifs as React components: fish (Madhubani), lotus (Pichwai), mirror-diamond (Lippan), leaf (Gond), paisley, peacock-feather, rangoli-star. Each renders in `currentColor` so one component works in any pigment, at any size. Uniform 24x24 viewBox.
-- **`MotifEyebrow`** ([components/decor/motif-eyebrow.tsx](components/decor/motif-eyebrow.tsx)) -- replaces the `<span className="h-px w-6">` accent rule that sat next to every section eyebrow with a folk-art motif glyph in the same pigment. Path-draws in once on scroll-into-view via Motion's `pathLength` primitive (1.1s ease-out-soft). Reduced-motion -> renders the motif instantly, no animation.
+- **Folk-art motif library** (`components/decor/motifs/index.tsx`) -- seven single-stroke line-art SVG motifs as React components: fish (Madhubani), lotus (Pichwai), mirror-diamond (Lippan), leaf (Gond), paisley, peacock-feather, rangoli-star. Each renders in `currentColor` so one component works in any pigment, at any size. Uniform 24x24 viewBox.
+- **`MotifEyebrow`** (`components/decor/motif-eyebrow.tsx`) -- replaces the `<span className="h-px w-6">` accent rule that sat next to every section eyebrow with a folk-art motif glyph in the same pigment. Path-draws in once on scroll-into-view via Motion's `pathLength` primitive (1.1s ease-out-soft). Reduced-motion -> renders the motif instantly, no animation.
 
 ### Changed
 
@@ -1225,7 +1236,7 @@ Custom domain. Site is now served from the apex `kalchar.co.in` (client-owned), 
 ### Domain
 
 - **`public/CNAME`** added with `kalchar.co.in`. Tells GitHub Pages to serve the build at the apex.
-- **[`scripts/site-config.mjs`](scripts/site-config.mjs)** swaps `SITE` from `https://sagargupta.online` to `https://kalchar.co.in` and `BASE` from `/folk-art-portfolio/` to `/`. Every URL in the build (canonical, OG, Twitter, sitemap entries, JSON-LD `@id`s and image fields) flows from these two constants.
+- **`scripts/site-config.mjs`** swaps `SITE` from `https://sagargupta.online` to `https://kalchar.co.in` and `BASE` from `/folk-art-portfolio/` to `/`. Every URL in the build (canonical, OG, Twitter, sitemap entries, JSON-LD `@id`s and image fields) flows from these two constants.
 - **`vite.config.ts`** SEO plugin loses the `IS_BETA` switch and the canonical/robots beta-rewrite block -- there is no beta build anymore.
 - **`index.html`** static fallback meta tags (canonical, og:url, og:image, twitter:image, favicon, apple-touch-icon) updated to absolute `https://kalchar.co.in/` URLs and root-relative `/logo.jpg` / `/logo-180.png` paths. The build-time SEO plugin still overwrites the dynamic ones; these are what someone sees if they open the file without running a build.
 - **`public/robots.txt`** sitemap URL updated to `https://kalchar.co.in/sitemap.xml`.
@@ -1254,8 +1265,8 @@ Code-quality patch on top of 1.5.0. No behavior change, no bundle-size change. T
 
 ### Refactors
 
-- **Centralized feature detection.** `"(prefers-reduced-motion: reduce)"`, `"(hover: none)"`, and `"(pointer: coarse)"` were inlined as raw strings in 9 files (App, Hero, CustomCursor, ImageReveal, ParticleField, SplitText, useMagnetic, useScrollParallax, useTilt3D). New [`src/lib/media.ts`](src/lib/media.ts) exposes `prefersReducedMotion()`, `isTouchOnly()`, `hasCoarsePointer()`, and a combined `prefersNoFancyMotion()`. SSR-safe (return false when `window` is undefined). Every consumer now imports from one place.
-- **Typed catalog/workshops re-exports.** `(artworksData.items as Artwork[])` and `(siteData.workshops as Workshop[])` were duplicated across 4 files. [`src/lib/site.ts`](src/lib/site.ts) now exposes `artworks: readonly Artwork[]` and `workshops: readonly Workshop[]`, both pre-sorted by `order`. The `Workshop` type is promoted from local-to-Workshops.tsx to a public export. Hero, Work, Marquee, Workshops drop their casts.
+- **Centralized feature detection.** `"(prefers-reduced-motion: reduce)"`, `"(hover: none)"`, and `"(pointer: coarse)"` were inlined as raw strings in 9 files (App, Hero, CustomCursor, ImageReveal, ParticleField, SplitText, useMagnetic, useScrollParallax, useTilt3D). New `src/lib/media.ts` exposes `prefersReducedMotion()`, `isTouchOnly()`, `hasCoarsePointer()`, and a combined `prefersNoFancyMotion()`. SSR-safe (return false when `window` is undefined). Every consumer now imports from one place.
+- **Typed catalog/workshops re-exports.** `(artworksData.items as Artwork[])` and `(siteData.workshops as Workshop[])` were duplicated across 4 files. `src/lib/site.ts` now exposes `artworks: readonly Artwork[]` and `workshops: readonly Workshop[]`, both pre-sorted by `order`. The `Workshop` type is promoted from local-to-Workshops.tsx to a public export. Hero, Work, Marquee, Workshops drop their casts.
 - **`as unknown as` cast removal in App.tsx.** `requestIdleCallback` and `cancelIdleCallback` were typed via `window as unknown as { requestIdleCallback?: ... }` -- a defensive workaround for a missing lib type. Both signatures have lived in `lib.dom.d.ts` since TypeScript 4. Now uses `typeof window.requestIdleCallback === "function"` for a clean feature check, no coercion.
 - **Lenis import error swallowed cleanly.** The dynamic `await import("lenis")` was invoked fire-and-forget inside the idle callback, so any rejection (network blip, ad blocker, MIME-type issue) surfaced as an unhandled-rejection console error. Now wrapped in a `kickoff` shim that calls `start().catch(() => {})` -- smooth scroll is purely cosmetic, native scroll is the right fallback.
 - **Stable React keys.** Five components used array-index keys where the underlying content has a natural identity:
@@ -1263,7 +1274,7 @@ Code-quality patch on top of 1.5.0. No behavior change, no bundle-size change. T
   - `ArtworkLightbox.tsx` + `Chromacard.tsx`: `key={hex}` (palette swatches are guaranteed-distinct hex codes per artwork).
   - `About.tsx`: `key={p.slice(0, 24)}` (paragraph prefix is stable and unique).
   - `SplitText.tsx`: kept index-based but composed as `key={`${i}-${char}`}` -- for character splits, position genuinely IS the identity (the same letter recurs and animation order is what we tween). Comment added so the choice is explicit.
-- **Shared scripts site-config.** `SITE`, `REPO_NAME`, `BASE`, and `PROD_URL` were duplicated between [`vite.config.ts`](vite.config.ts) and [`scripts/generate-sitemap.mjs`](scripts/generate-sitemap.mjs). New [`scripts/site-config.mjs`](scripts/site-config.mjs) is the single source of truth -- ESM `.mjs` so Node can run it directly and the TS config can import via Vite's resolver. When the artist's domain lands, change one file.
+- **Shared scripts site-config.** `SITE`, `REPO_NAME`, `BASE`, and `PROD_URL` were duplicated between `vite.config.ts` and `scripts/generate-sitemap.mjs`. New `scripts/site-config.mjs` is the single source of truth -- ESM `.mjs` so Node can run it directly and the TS config can import via Vite's resolver. When the artist's domain lands, change one file.
 
 ### Verification
 
@@ -1278,7 +1289,7 @@ Post-migration audit pass. The 1.4.0 Astro -> Vite move shipped fast and left so
 - **README.md** rewritten end-to-end. The previous version still described Astro 6, content collections, `BaseLayout.astro`, `astro.config.mjs`, `@astrojs/sitemap`, and "zero JS by default" -- none of which exist in the current build. New version's stack table reflects Vite 6 + React 19 + Tailwind 4 + Biome 2; SEO section describes the build-time plugin; quick-start lists the new lint/format scripts.
 - **MEMORY.md** locked-decisions table: stack row dated 2026-05-22 (Vite SPA, not Astro 6 islands); two-env-deploy row references `vite.config.ts` and the SEO plugin instead of `BaseLayout.astro`; new lint row for Biome 2.
 - **CLAUDE.md** lower half: every reference to `astro.config.mjs`, `BaseLayout.astro`, and `src/lib/structured-data.tsx` swapped for the Vite-plugin reality. `generate-sitemap.mjs` added to the file index.
-- **`src/data/artworks.json`** `_notes` and **`.claude/skills/new-artwork/SKILL.md`** stop pointing at a Zod schema in `src/content.config.ts` (file doesn't exist) and point at the `Artwork` TS type in [`src/lib/images.ts`](src/lib/images.ts) instead.
+- **`src/data/artworks.json`** `_notes` and **`.claude/skills/new-artwork/SKILL.md`** stop pointing at a Zod schema in `src/content.config.ts` (file doesn't exist) and point at the `Artwork` TS type in `src/lib/images.ts` instead.
 - **`public/robots.txt`** sitemap URL switches from `sitemap-index.xml` (the old Astro output filename) to `sitemap.xml`; comment switches from "@astrojs/sitemap" to `scripts/generate-sitemap.mjs`.
 
 ### SEO
@@ -1286,11 +1297,11 @@ Post-migration audit pass. The 1.4.0 Astro -> Vite move shipped fast and left so
 The single biggest user-visible regression from 1.4.0. The static `index.html` shipped to GitHub Pages had no description, no OG, no Twitter card, no canonical, no sitemap, and the JSON-LD only rendered client-side via React. Now everything crawlers need is in the static document on first byte.
 
 - **`index.html`** carries hand-written `<meta name="description">`, full Open Graph (`og:type`, `og:title`, `og:description`, `og:url`, `og:image`, `og:locale`, `og:site_name`), Twitter Card (`summary_large_image`), `<link rel="canonical">`, `<meta name="robots" content="index, follow">`. A `<!--seo-injection-marker-->` comment in `<head>` is where the build splices the dynamic bits.
-- **Custom Vite plugin** `seoPlugin` in [`vite.config.ts`](vite.config.ts) runs in `transformIndexHtml(order: 'pre')`. Reads [`src/data/site.json`](src/data/site.json) and [`src/data/artworks.json`](src/data/artworks.json) and emits:
+- **Custom Vite plugin** `seoPlugin` in `vite.config.ts` runs in `transformIndexHtml(order: 'pre')`. Reads `src/data/site.json` and `src/data/artworks.json` and emits:
   - **JSON-LD graph**: `Person` / `VisualArtist` + `WebSite` + one `VisualArtwork` per catalog entry, single `<script type="application/ld+json">` in `<head>`.
   - **Hero preload**: `<link rel="preload" as="image" type="image/webp" imagesrcset="... 800w, ... 1200w" imagesizes="..." fetchpriority="high">` for the featured artwork's WebP variants. The LCP candidate gets fetched before the JS bundle parses.
   - **Beta noindex**: when `DEPLOY_ENV=beta`, rewrites `<meta name="robots">` to `noindex, nofollow` and the canonical to the prod URL so SEO consolidates at `sagargupta.online/folk-art-portfolio/`.
-- **Sitemap**. New [`scripts/generate-sitemap.mjs`](scripts/generate-sitemap.mjs) emits `dist/sitemap.xml` with the homepage plus each section anchor (`#work`, `#about`, `#workshops`, `#custom-orders`, `#contact`). Skipped on beta. Wired as the last step of `pnpm build`.
+- **Sitemap**. New `scripts/generate-sitemap.mjs` emits `dist/sitemap.xml` with the homepage plus each section anchor (`#work`, `#about`, `#workshops`, `#custom-orders`, `#contact`). Skipped on beta. Wired as the last step of `pnpm build`.
 - **`src/lib/structured-data.tsx` deleted.** Was a `dangerouslySetInnerHTML` JSON-LD component rendered inside `<App>`. The static-head version is strictly better; shipping both would duplicate the graph.
 
 ### Performance
@@ -1373,57 +1384,57 @@ Colorful redesign. Site now leans into authentic Madhubani saturation -- ruby, m
 
 ### Color identity
 
-- **Madhubani palette tokens** in [`globals.css`](src/styles/globals.css). Eight saturated pigments (ruby/marigold/peacock/indigo/vermillion/neem/ochre/plum) with light + dark variants. Per-style accents bumped from muted to authentic (Madhubani -> ruby, Pichwai -> jade, Lippan -> ochre, Gond -> indigo, Texture -> terracotta, Mixed -> plum).
-- **Per-artwork palette field.** [`src/content.config.ts`](src/content.config.ts) adds `palette: string[3..5]` (hex regex). [`src/data/artworks.json`](src/data/artworks.json) seeded for all 21 pieces with hand-picked swatches drawn from each painting.
-- **Chromacard component** at [`src/components/ui/Chromacard.astro`](src/components/ui/Chromacard.astro). Zero-JS swatch strip (museum palette caption) under each gallery card and inside the lightbox aside.
-- **Section accent cascade.** [`Section.astro`](src/components/layout/Section.astro) accepts an `accent` prop, sets `--section-accent` inline, drives the eyebrow tint and underline-grow on the section heading.
-- **Per-card hover halo.** [`Work.astro`](src/components/sections/Work.astro) sets `--card-accent` per `<li>` from a style -> color map, so a Pichwai card glows jade-green on hover and a Madhubani card glows ruby. Filter pills paint in the same accent when active.
+- **Madhubani palette tokens** in `globals.css`. Eight saturated pigments (ruby/marigold/peacock/indigo/vermillion/neem/ochre/plum) with light + dark variants. Per-style accents bumped from muted to authentic (Madhubani -> ruby, Pichwai -> jade, Lippan -> ochre, Gond -> indigo, Texture -> terracotta, Mixed -> plum).
+- **Per-artwork palette field.** `src/content.config.ts` adds `palette: string[3..5]` (hex regex). `src/data/artworks.json` seeded for all 21 pieces with hand-picked swatches drawn from each painting.
+- **Chromacard component** at `src/components/ui/Chromacard.astro`. Zero-JS swatch strip (museum palette caption) under each gallery card and inside the lightbox aside.
+- **Section accent cascade.** `Section.astro` accepts an `accent` prop, sets `--section-accent` inline, drives the eyebrow tint and underline-grow on the section heading.
+- **Per-card hover halo.** `Work.astro` sets `--card-accent` per `<li>` from a style -> color map, so a Pichwai card glows jade-green on hover and a Madhubani card glows ruby. Filter pills paint in the same accent when active.
 
 ### Motion
 
 - **BlurFade reveals.** `.reveal` upgraded to `filter: blur(6px) -> blur(0)` alongside opacity + translateY. Magic UI vocabulary, pure CSS.
-- **Kinetic Devanagari.** Hero accent character animates a slow gradient shift through ruby -> marigold -> peacock. `.kinetic-devanagari` in [`globals.css`](src/styles/globals.css).
+- **Kinetic Devanagari.** Hero accent character animates a slow gradient shift through ruby -> marigold -> peacock. `.kinetic-devanagari` in `globals.css`.
 - **Aurora backdrop** behind the hero -- two slow-drifting saturated radial blobs via filter blur. Used sparingly (hero only).
-- **Hero halo.** [`Hero.astro`](src/components/sections/Hero.astro) reads the featured artwork's first palette swatch into `--hero-halo`, painting a soft radial pulse behind the parallax frame. Reads as the painting's own light spilling out.
-- **Marquee band** between Hero and Work. New [`src/components/ui/Marquee.astro`](src/components/ui/Marquee.astro) interleaves 14 artwork titles with 7 Devanagari ornaments (कमल / मृग / गाय / मीन / मोर / वृक्ष / सरिता) on a doubled track for a seamless CSS-only loop. Pauses on hover.
+- **Hero halo.** `Hero.astro` reads the featured artwork's first palette swatch into `--hero-halo`, painting a soft radial pulse behind the parallax frame. Reads as the painting's own light spilling out.
+- **Marquee band** between Hero and Work. New `src/components/ui/Marquee.astro` interleaves 14 artwork titles with 7 Devanagari ornaments (कमल / मृग / गाय / मीन / मोर / वृक्ष / सरिता) on a doubled track for a seamless CSS-only loop. Pauses on hover.
 
 ### Lightbox
 
-- **Native `<dialog>` lightbox** at [`src/components/ui/ArtworkLightbox.astro`](src/components/ui/ArtworkLightbox.astro). Zero dependencies -- the browser handles focus trap, ESC-to-close, and the `::backdrop` pseudo-element gives us a styled overlay for free. Single dialog in the DOM regardless of catalog size.
-- **Gallery cards as triggers.** Each `<li>` in [`Work.astro`](src/components/sections/Work.astro) is now a `<button data-lightbox-trigger>` carrying the artwork's full payload (slug, title, style, medium, year, description, alt, AVIF + WebP srcsets, palette, accent) on data-attributes. Click delegation in the lightbox script reads the payload and paints content on demand.
+- **Native `<dialog>` lightbox** at `src/components/ui/ArtworkLightbox.astro`. Zero dependencies -- the browser handles focus trap, ESC-to-close, and the `::backdrop` pseudo-element gives us a styled overlay for free. Single dialog in the DOM regardless of catalog size.
+- **Gallery cards as triggers.** Each `<li>` in `Work.astro` is now a `<button data-lightbox-trigger>` carrying the artwork's full payload (slug, title, style, medium, year, description, alt, AVIF + WebP srcsets, palette, accent) on data-attributes. Click delegation in the lightbox script reads the payload and paints content on demand.
 - **Filter-aware navigation.** Prev/next buttons and ArrowLeft/ArrowRight cycle through siblings sharing the gallery's current filter -- a Madhubani filter restricts navigation to Madhubani pieces.
 - **Reuses image variants.** Lightbox `<picture>` builds AVIF + WebP `<source>` chains dynamically from the same 800/1200 wide variants the optimize-images script already generates. No extra build step, no new request types.
 
 ### Section pigment + delight pass
 
-- **Hero rework.** [`Hero.astro`](src/components/sections/Hero.astro) gains an animated grid backdrop (radial-masked, slow drift) layered above the aurora, plus a scroll-cue link with a pulsing line and "scroll" eyebrow that anchors to `#work`.
-- **Workshops glow-up.** [`Workshops.astro`](src/components/sections/Workshops.astro) sets `accent="var(--style-pichwai)"`, replaces flat cards with `card-tilt` + `border-beam`. Cards lift on hover with a subtle perspective tilt; a conic-gradient beam rotates around the border (mask-composite trick, pure CSS). Duration chips and "Enquire" links paint in the section accent.
-- **CustomOrders glow-up.** [`CustomOrders.astro`](src/components/sections/CustomOrders.astro) sets `accent="var(--color-vermillion)"` so the form heading, label tints, submit button, and confetti burst all inherit the warm vermillion automatically.
-- **About ornate frame.** [`About.astro`](src/components/sections/About.astro) sets `accent="var(--color-marigold)"`. First paragraph gets a `.drop-cap` initial in italic display serif. Pull-quote uses the section accent for both the left rule and the quote text. A Devanagari "इति" (closing flourish from classical manuscripts) signs off the bio in muted accent ink, marked `aria-hidden`.
-- **Contact peacock pass.** [`Contact.astro`](src/components/sections/Contact.astro) sets `accent="var(--color-peacock)"`. Each contact row's icon, label, and address shift to the section accent on hover.
-- **OrderForm submit + celebration.** [`OrderForm.tsx`](src/components/ui/OrderForm.tsx) submit button now paints in `var(--section-accent)` (saturated vermillion, no longer flat ink). On submit, a CSS-only confetti burst of eight pigment-colored spans bursts behind the button; state resets after 1200ms so a second submit re-fires.
-- **Motion split.** [`globals.css`](src/styles/globals.css) shrunk from 559 lines to 348 by extracting all motion utilities (reveal, stagger, aurora, kinetic-devanagari, marquee, parallax-frame, hero-halo, ken-burns, plus the new card-tilt, border-beam, drop-cap, scroll-cue, hero-grid, celebrate-burst) into [`src/styles/motion.css`](src/styles/motion.css) and importing back. Keeps every source file under the 500-line ceiling.
+- **Hero rework.** `Hero.astro` gains an animated grid backdrop (radial-masked, slow drift) layered above the aurora, plus a scroll-cue link with a pulsing line and "scroll" eyebrow that anchors to `#work`.
+- **Workshops glow-up.** `Workshops.astro` sets `accent="var(--style-pichwai)"`, replaces flat cards with `card-tilt` + `border-beam`. Cards lift on hover with a subtle perspective tilt; a conic-gradient beam rotates around the border (mask-composite trick, pure CSS). Duration chips and "Enquire" links paint in the section accent.
+- **CustomOrders glow-up.** `CustomOrders.astro` sets `accent="var(--color-vermillion)"` so the form heading, label tints, submit button, and confetti burst all inherit the warm vermillion automatically.
+- **About ornate frame.** `About.astro` sets `accent="var(--color-marigold)"`. First paragraph gets a `.drop-cap` initial in italic display serif. Pull-quote uses the section accent for both the left rule and the quote text. A Devanagari "इति" (closing flourish from classical manuscripts) signs off the bio in muted accent ink, marked `aria-hidden`.
+- **Contact peacock pass.** `Contact.astro` sets `accent="var(--color-peacock)"`. Each contact row's icon, label, and address shift to the section accent on hover.
+- **OrderForm submit + celebration.** `OrderForm.tsx` submit button now paints in `var(--section-accent)` (saturated vermillion, no longer flat ink). On submit, a CSS-only confetti burst of eight pigment-colored spans bursts behind the button; state resets after 1200ms so a second submit re-fires.
+- **Motion split.** `globals.css` shrunk from 559 lines to 348 by extracting all motion utilities (reveal, stagger, aurora, kinetic-devanagari, marquee, parallax-frame, hero-halo, ken-burns, plus the new card-tilt, border-beam, drop-cap, scroll-cue, hero-grid, celebrate-burst) into `src/styles/motion.css` and importing back. Keeps every source file under the 500-line ceiling.
 
 ### Mobile + motion legibility pass
 
-- **2-up gallery on phones.** [`Work.astro`](src/components/sections/Work.astro) drops from a 1-column wall-of-thumbnails into `grid-cols-2` at base. Card title/style sizing tightens at small breakpoints; secondary "medium · year" line hides under `sm` so cards stay scannable in a tight 2-up.
+- **2-up gallery on phones.** `Work.astro` drops from a 1-column wall-of-thumbnails into `grid-cols-2` at base. Card title/style sizing tightens at small breakpoints; secondary "medium · year" line hides under `sm` so cards stay scannable in a tight 2-up.
 - **Beefier reveal motion.** `.reveal` displacement bumped from 18px to 28px and blur from 6px to 10px so BlurFade is unmistakable at thumb-distance, not just a CSS-curiosity. Stagger steps widened to 90ms so each child entry registers separately.
-- **Always-on accent ring.** [`motion.css`](src/styles/motion.css) `.border-beam` was hover-only -- mobile users (no hover) never saw it. Now every `.border-beam` card carries a quiet 1px outline tinted in the section accent at rest; the rotating conic beam sweep layers in via `::after` only on hover/focus. Mobile users see pigment, hover users see motion.
-- **Card-shadow breathe on touch.** [`motion.css`](src/styles/motion.css) on `(hover: none)`, `.card-tilt` runs a 7s shadow alternate (no transform) so cards visibly inhale/exhale without misaligning the beam ring. Even-indexed cards offset by half-period so siblings breathe out of phase.
-- **Brighter hero halo on mobile.** [`motion.css`](src/styles/motion.css) `.hero-halo::before` opacity 0.45 -> 0.6, period 8s -> 6s under `768px`. The hero-frame parallax tilt is hover-gated, so on phones the halo is the primary motion of the hero plate; this makes it visible.
-- **Form fields meet iOS / touch-target rules.** [`globals.css`](src/styles/globals.css) bumps `.field-input/.field-select/.field-textarea` to 1rem (16px, kills iOS auto-zoom on focus) and a 48px min-height. [`OrderForm.tsx`](src/components/ui/OrderForm.tsx) submit button `min-h-[48px]`, fallback email link `min-h-[44px]` -- both hit Apple HIG / Material touch-target floors.
-- **Mobile nav fits in 5.** [`Header.astro`](src/components/layout/Header.astro) swaps the horizontal-scroll mobile nav for a 2-row flex-wrap that fits all 5 nav items at 375px without sideways scroll. Each link min-height 40px for thumb comfort.
-- **Hero chip row tightens at base.** [`Hero.astro`](src/components/sections/Hero.astro) style chips drop to `text-[0.65rem]` and `px-2.5` on mobile so all 6 styles fit in two rows without wrapping awkwardly.
-- **Filter pills hit 40px** ([`Work.astro`](src/components/sections/Work.astro)).
-- **Scroll-cue desktop-only.** [`motion.css`](src/styles/motion.css) `.scroll-cue` hidden under 768px -- it overlapped the artwork plate on phones and the kinetic typography is enough cue.
+- **Always-on accent ring.** `motion.css` `.border-beam` was hover-only -- mobile users (no hover) never saw it. Now every `.border-beam` card carries a quiet 1px outline tinted in the section accent at rest; the rotating conic beam sweep layers in via `::after` only on hover/focus. Mobile users see pigment, hover users see motion.
+- **Card-shadow breathe on touch.** `motion.css` on `(hover: none)`, `.card-tilt` runs a 7s shadow alternate (no transform) so cards visibly inhale/exhale without misaligning the beam ring. Even-indexed cards offset by half-period so siblings breathe out of phase.
+- **Brighter hero halo on mobile.** `motion.css` `.hero-halo::before` opacity 0.45 -> 0.6, period 8s -> 6s under `768px`. The hero-frame parallax tilt is hover-gated, so on phones the halo is the primary motion of the hero plate; this makes it visible.
+- **Form fields meet iOS / touch-target rules.** `globals.css` bumps `.field-input/.field-select/.field-textarea` to 1rem (16px, kills iOS auto-zoom on focus) and a 48px min-height. `OrderForm.tsx` submit button `min-h-[48px]`, fallback email link `min-h-[44px]` -- both hit Apple HIG / Material touch-target floors.
+- **Mobile nav fits in 5.** `Header.astro` swaps the horizontal-scroll mobile nav for a 2-row flex-wrap that fits all 5 nav items at 375px without sideways scroll. Each link min-height 40px for thumb comfort.
+- **Hero chip row tightens at base.** `Hero.astro` style chips drop to `text-[0.65rem]` and `px-2.5` on mobile so all 6 styles fit in two rows without wrapping awkwardly.
+- **Filter pills hit 40px** (`Work.astro`).
+- **Scroll-cue desktop-only.** `motion.css` `.scroll-cue` hidden under 768px -- it overlapped the artwork plate on phones and the kinetic typography is enough cue.
 
 ### Hover-free, content-first pass
 
 Hover is unreliable on touch (iOS fires a synthetic hover on first tap, the user has to "fight" the interface to read content), so any **content** previously gated behind hover is now always visible. Hover may still embellish (link color shifts) but no longer hides anything.
 
-- **Artwork descriptions inline.** [`Work.astro`](src/components/sections/Work.astro) moved each piece's description out of the bottom-overlay slide-up (which only fired on `:hover`) into a static `<p>` below the title. Every artwork already had a description in [`artworks.json`](src/data/artworks.json) -- they just weren't visible to phone users.
+- **Artwork descriptions inline.** `Work.astro` moved each piece's description out of the bottom-overlay slide-up (which only fired on `:hover`) into a static `<p>` below the title. Every artwork already had a description in `artworks.json` -- they just weren't visible to phone users.
 - **Image scale removed.** Gallery images no longer `group-hover:scale-[1.02]` -- pointer users see the same crisp render as touch users, no shifting frames mid-tap.
-- **Card-tilt static.** [`motion.css`](src/styles/motion.css) `.card-tilt` no longer applies `perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-4px)` on hover. Replaced with a static section-accent shadow at rest (`0 12px 28px -22px ...`). Touch + pointer get identical surfaces.
+- **Card-tilt static.** `motion.css` `.card-tilt` no longer applies `perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-4px)` on hover. Replaced with a static section-accent shadow at rest (`0 12px 28px -22px ...`). Touch + pointer get identical surfaces.
 - **Border-beam static ring.** `.border-beam::after` rotating conic sweep removed entirely. Only the always-on `::before` 1px accent outline remains; opacity bumped from 45% to 55% so the pigment identity is clearer at rest.
 - **Hero parallax kept hover-only** (script already early-returns on `(hover: none)`) -- it's pure embellishment that adds nothing on touch and would fight the kenburns motion if forced on.
 
@@ -1445,13 +1456,13 @@ Two-environment setup. `main` continues to ship prod at `/folk-art-portfolio/`; 
 
 ### Deploy
 
-- **Env-driven base path** in [`astro.config.mjs`](astro.config.mjs). `DEPLOY_ENV=beta` switches `base` from `/folk-art-portfolio/` to `/folk-art-portfolio/beta/`. The canonical origin (`https://sagargupta.online`) stays the same in both builds.
+- **Env-driven base path** in `astro.config.mjs`. `DEPLOY_ENV=beta` switches `base` from `/folk-art-portfolio/` to `/folk-art-portfolio/beta/`. The canonical origin (`https://sagargupta.online`) stays the same in both builds.
 - **Combined-dist workflow** in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). On any push to `main` or `dev`, the job checks out both branches, builds prod into the root and beta into `/beta/`, combines into a single artifact, and deploys via OIDC. Guarantees prod and beta never drift -- every deploy reflects current state of both branches.
 - **CI** now triggers on push and PR for both `main` and `dev` ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 ### SEO hygiene on beta
 
-- **`<meta name="robots" content="noindex, nofollow">`** emitted on beta builds in [`BaseLayout.astro`](src/layouts/BaseLayout.astro). Prevents `/beta/` competing with prod for the same content in search results.
+- **`<meta name="robots" content="noindex, nofollow">`** emitted on beta builds in `BaseLayout.astro`. Prevents `/beta/` competing with prod for the same content in search results.
 - **Canonical rewrite.** Beta pages emit `<link rel="canonical">` pointing at the prod equivalent (e.g. `/folk-art-portfolio/beta/` -> `/folk-art-portfolio/`). Any inbound link to a beta URL still consolidates ranking signals at prod.
 
 ### Branch protection
@@ -1463,7 +1474,7 @@ Two-environment setup. `main` continues to ship prod at `/folk-art-portfolio/`; 
 
 - [`CLAUDE.md`](CLAUDE.md) "Branching and releases" rewritten to describe the two-branch flow and `DEPLOY_ENV` mechanics.
 - [`README.md`](README.md) lists prod + beta + mirror URLs and the promotion flow.
-- [`MEMORY.md`](MEMORY.md) records the two-env deploy decision and the protection posture.
+- `MEMORY.md` records the two-env deploy decision and the protection posture.
 
 ## 1.1.0 -- 2026-05-17
 
@@ -1471,36 +1482,36 @@ Discoverability + performance pass. Site now ships with build-time image optimiz
 
 ### Discoverability (SEO)
 
-- **Open Graph metadata** in [`src/layouts/BaseLayout.astro`](src/layouts/BaseLayout.astro). WhatsApp link previews, Instagram DM previews, mail-client previews now render a card with title, description, and image instead of a bare URL.
+- **Open Graph metadata** in `src/layouts/BaseLayout.astro`. WhatsApp link previews, Instagram DM previews, mail-client previews now render a card with title, description, and image instead of a bare URL.
 - **Canonical URL** emitted on every page. `astro.config.mjs` `site` now points at the primary domain (`https://sagargupta.online`) via a single `SITE` constant; the GitHub Pages mirror at `Sagargupta16.github.io` continues to serve the same build but search engines are told to consolidate ranking signals at the primary domain.
 - **Sitemap + robots.txt.** [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/) auto-generates `sitemap-index.xml` + `sitemap-0.xml` at build. [`public/robots.txt`](public/robots.txt) allows all crawlers and points at the canonical sitemap.
-- **JSON-LD structured data** via new [`src/lib/structured-data.ts`](src/lib/structured-data.ts) helper. Each homepage build emits a 23-entity `@graph`: 1 `Person` + `VisualArtist` (artist with `sameAs` → Instagram + WhatsApp, `knowsAbout` for each folk-art tradition, address in IN), 1 `WebSite`, 21 `VisualArtwork` entries (one per piece, with `artform`, `artMedium`, absolute image URL, and `creator` reference).
-- **Image alt text** in [`Hero.astro`](src/components/sections/Hero.astro) + [`Work.astro`](src/components/sections/Work.astro) now uses each artwork's `description` field as primary alt source (rich, screen-reader friendly, image-search-indexable). Hero uses natural prose ("Fish family, Madhubani painting by Megha Seth") instead of the previous "Title · Style" middle-dot string.
+- **JSON-LD structured data** via new `src/lib/structured-data.ts` helper. Each homepage build emits a 23-entity `@graph`: 1 `Person` + `VisualArtist` (artist with `sameAs` → Instagram + WhatsApp, `knowsAbout` for each folk-art tradition, address in IN), 1 `WebSite`, 21 `VisualArtwork` entries (one per piece, with `artform`, `artMedium`, absolute image URL, and `creator` reference).
+- **Image alt text** in `Hero.astro` + `Work.astro` now uses each artwork's `description` field as primary alt source (rich, screen-reader friendly, image-search-indexable). Hero uses natural prose ("Fish family, Madhubani painting by Megha Seth") instead of the previous "Title · Style" middle-dot string.
 
 ### Performance
 
-- **Build-time image optimizer** at [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs). Generates AVIF (q82) + WebP (q90) variants at 400/800/1200 widths from `public/artworks/`, output to `public/_opt/artworks/` (gitignored). Idempotent (mtime-aware) so warm builds skip cached variants in milliseconds. Wired into the `build` script chain (`pnpm run optimize:images && astro build`) -- runs automatically on every build, no extra step.
-- **`<picture>` rendering** via new [`src/components/ui/ArtworkImage.astro`](src/components/ui/ArtworkImage.astro). Emits a multi-format `<source srcset>` chain (AVIF first, WebP fallback) at all three widths plus the original JPEG as the `<img>` fallback for browsers without modern format support. Browser picks the smallest format-width pair its viewport actually needs. Used by both Hero and Work; the legacy plain `<img>` path stays only for the deterministic SVG-placeholder fallback when an artwork has no `image` field.
+- **Build-time image optimizer** at `scripts/optimize-images.mjs`. Generates AVIF (q82) + WebP (q90) variants at 400/800/1200 widths from `public/artworks/`, output to `public/_opt/artworks/` (gitignored). Idempotent (mtime-aware) so warm builds skip cached variants in milliseconds. Wired into the `build` script chain (`pnpm run optimize:images && astro build`) -- runs automatically on every build, no extra step.
+- **`<picture>` rendering** via new `src/components/ui/ArtworkImage.astro`. Emits a multi-format `<source srcset>` chain (AVIF first, WebP fallback) at all three widths plus the original JPEG as the `<img>` fallback for browsers without modern format support. Browser picks the smallest format-width pair its viewport actually needs. Used by both Hero and Work; the legacy plain `<img>` path stays only for the deterministic SVG-placeholder fallback when an artwork has no `image` field.
 - **LCP preload + priority hints.** Hero image is now preloaded via `<link rel="preload" as="image" fetchpriority="high">` in `<head>`, with `fetchpriority="high"` on the `<img>` itself. The browser's preload scanner discovers and starts fetching the LCP image during head parse instead of waiting for body discovery.
 - **Per-user image weight (real-world).** Initial paint dropped from ~5 MB to ~1 MB. Full-gallery scroll dropped from ~25 MB to ~5-7 MB. Quality stays pristine at the chosen AVIF/WebP qualities -- Madhubani hatching and Gond dot patterns reproduce without visible artifacts.
-- **Removed the fade-in / skeleton machinery.** With optimized images painting near-instantly, the JS-managed `.img-fade` opacity gate and `.skel` shimmer overlay added a stale flash and broke under the new `<picture>` DOM (parent walk no longer reached the `[data-loaded]` wrapper). Deleted the CSS, the markup, and the [`ImageLoadController`](src/components/layout/ImageLoadController.astro) component. Images render directly on first paint.
+- **Removed the fade-in / skeleton machinery.** With optimized images painting near-instantly, the JS-managed `.img-fade` opacity gate and `.skel` shimmer overlay added a stale flash and broke under the new `<picture>` DOM (parent walk no longer reached the `[data-loaded]` wrapper). Deleted the CSS, the markup, and the `ImageLoadController` component. Images render directly on first paint.
 
 ### Accessibility
 
-- **`<meta name="theme-color">`** for both light and dark color schemes in [`BaseLayout.astro`](src/layouts/BaseLayout.astro). Mobile browser address bar now blends with the page palette in either theme.
-- **Hero parallax script** in [`Hero.astro`](src/components/sections/Hero.astro) now selects shadow + image-wrapper divs by `[data-shadow]` / `[data-inner]` attributes instead of `frame.children[0]` / `[1]`. Adding child elements (captions, badges, decorations) won't silently break the tilt anymore.
+- **`<meta name="theme-color">`** for both light and dark color schemes in `BaseLayout.astro`. Mobile browser address bar now blends with the page palette in either theme.
+- **Hero parallax script** in `Hero.astro` now selects shadow + image-wrapper divs by `[data-shadow]` / `[data-inner]` attributes instead of `frame.children[0]` / `[1]`. Adding child elements (captions, badges, decorations) won't silently break the tilt anymore.
 
 ### Code health
 
-- **Removed dead [`Reveal.astro`](src/components/layout/Reveal.astro) component.** Wrapper that just added `class="reveal"` to a div -- no section ever imported it; the `delay` prop was already superseded by the CSS `.stagger > .reveal:nth-child(n)` auto-stagger pattern.
+- **Removed dead `Reveal.astro` component.** Wrapper that just added `class="reveal"` to a div -- no section ever imported it; the `delay` prop was already superseded by the CSS `.stagger > .reveal:nth-child(n)` auto-stagger pattern.
 - **Removed CI's duplicate `upload-pages-artifact` step** from [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Was uploading the build to Pages on push to main, but [`deploy.yml`](.github/workflows/deploy.yml) does the same upload before deploying. CI now does only its job (typecheck + build); deploy handles deployment. Saves ~30s per push.
-- **Removed inline `onload="..."` handlers** from gallery and hero `<img>` tags. Briefly replaced with a consolidated [`ImageLoadController`](src/components/layout/ImageLoadController.astro) that attached load listeners centrally; then removed entirely along with the fade-in machinery. Final state: zero inline event handlers in the rendered HTML, CSP-clean.
+- **Removed inline `onload="..."` handlers** from gallery and hero `<img>` tags. Briefly replaced with a consolidated `ImageLoadController` that attached load listeners centrally; then removed entirely along with the fade-in machinery. Final state: zero inline event handlers in the rendered HTML, CSP-clean.
 
 ### Documentation
 
 - [`README.md`](README.md) now reflects the actual image pipeline (build-time `sharp`, `<picture>` with srcset), the SEO infrastructure (sitemap, JSON-LD, OG, canonical), and the updated project layout (`scripts/`, `public/_opt/`, new `ArtworkImage` component, new `lib/structured-data.ts`).
 - [`CLAUDE.md`](CLAUDE.md) gains an Image-pipeline + SEO bullet under Stack, refreshed Key files list, and a corrected Gotchas entry that no longer claims "Astro generates AVIF + WebP" (it doesn't -- the build script does).
-- [`.claude/skills/new-artwork/SKILL.md`](.claude/skills/new-artwork/SKILL.md) updated to describe the actual optimizer flow (drop file → build runs `optimize:images` → `<picture>` ships AVIF + WebP + JPEG fallback automatically).
+- `.claude/skills/new-artwork/SKILL.md` updated to describe the actual optimizer flow (drop file → build runs `optimize:images` → `<picture>` ships AVIF + WebP + JPEG fallback automatically).
 
 ## 1.0.0 -- 2026-05-17
 
@@ -1515,24 +1526,24 @@ First public release. The site is live, content-complete with 21 artworks, light
 
 ### Content model
 
-- [`src/data/site.json`](src/data/site.json) -- single source of truth for brand, nav, contact, styles list, and every section's copy + the workshops list.
-- [`src/data/artworks.json`](src/data/artworks.json) -- canonical artwork catalog. Each entry: slug, title, style, medium, aspect ratio, featured flag, order, description, image filename.
+- `src/data/site.json` -- single source of truth for brand, nav, contact, styles list, and every section's copy + the workshops list.
+- `src/data/artworks.json` -- canonical artwork catalog. Each entry: slug, title, style, medium, aspect ratio, featured flag, order, description, image filename.
 - [`public/artworks/`](public/artworks/) -- one `<slug>.jpg` per piece. Astro generates AVIF + WebP at build.
-- [`src/content.config.ts`](src/content.config.ts) -- Zod schemas enforce both collections. Adding a piece is "drop file + append entry"; the type system rejects bad data at build time.
-- [`src/lib/images.ts`](src/lib/images.ts) -- `artworkUrl(art, baseUrl)` builds public URLs.
-- [`src/lib/placeholder.ts`](src/lib/placeholder.ts) -- deterministic per-style SVG placeholders for any piece without an image (5 pattern variants × 6 style palettes).
+- `src/content.config.ts` -- Zod schemas enforce both collections. Adding a piece is "drop file + append entry"; the type system rejects bad data at build time.
+- `src/lib/images.ts` -- `artworkUrl(art, baseUrl)` builds public URLs.
+- `src/lib/placeholder.ts` -- deterministic per-style SVG placeholders for any piece without an image (5 pattern variants × 6 style palettes).
 
 ### Layout
 
 - Single page composing `Hero`, `Work`, `About`, `Workshops`, `Contact`. Sticky thin top nav with theme toggle. Footer with iconified social links.
 - All section copy comes from `site.json`; no hardcoded English in section components.
-- Section wrapper, header, footer, theme script, and reveal controller live under [`src/components/layout/`](src/components/layout/).
-- Reusable UI primitives -- `IconButton.astro`, `Pill.astro`, `Card.astro` -- live under [`src/components/ui/`](src/components/ui/) so design tokens stay consistent.
+- Section wrapper, header, footer, theme script, and reveal controller live under `src/components/layout/`.
+- Reusable UI primitives -- `IconButton.astro`, `Pill.astro`, `Card.astro` -- live under `src/components/ui/` so design tokens stay consistent.
 
 ### Theme system
 
 - Light + dark themes with warm off-white / charcoal palette and a single terracotta accent. Dark mode samples a slightly warmer accent for legibility on dark.
-- Tokens defined with Tailwind 4 `@theme` in [`src/styles/globals.css`](src/styles/globals.css). Components reference `var(--color-*)` -- no hardcoded hex.
+- Tokens defined with Tailwind 4 `@theme` in `src/styles/globals.css`. Components reference `var(--color-*)` -- no hardcoded hex.
 - Theme toggle: lined style (hairline border, transparent fill, accent on hover). Sun/moon glyphs crossfade with rotate+translate transition.
 - No-FOUC inline `<head>` script reads `localStorage` and `prefers-color-scheme` before paint.
 
@@ -1549,7 +1560,7 @@ First public release. The site is live, content-complete with 21 artworks, light
 
 ### Iconography
 
-- Inline SVG icons in [`src/components/ui/icons/`](src/components/ui/icons/): `Instagram.astro`, `Whatsapp.astro`, `Mail.astro`. Stroke uses `currentColor` so they theme automatically. Used in Contact rows and Footer. No icon library dependency.
+- Inline SVG icons in `src/components/ui/icons/`: `Instagram.astro`, `Whatsapp.astro`, `Mail.astro`. Stroke uses `currentColor` so they theme automatically. Used in Contact rows and Footer. No icon library dependency.
 
 ### Motion
 
@@ -1577,6 +1588,6 @@ First public release. The site is live, content-complete with 21 artworks, light
 ### Documentation
 
 - [`CLAUDE.md`](CLAUDE.md) reflects the locked stack, JSON content model, branching rules, and component conventions.
-- [`MEMORY.md`](MEMORY.md) holds locked decisions and pending domain-registration work.
+- `MEMORY.md` holds locked decisions and pending domain-registration work.
 - [`README.md`](README.md) describes stack, dev commands, content model, and how to add an artwork.
-- [`.claude/skills/new-artwork/SKILL.md`](.claude/skills/new-artwork/SKILL.md) is the unstubbed recurring-task skill: drop file, append entry, verify, commit.
+- `.claude/skills/new-artwork/SKILL.md` is the unstubbed recurring-task skill: drop file, append entry, verify, commit.
