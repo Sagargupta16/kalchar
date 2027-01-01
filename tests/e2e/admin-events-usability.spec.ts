@@ -338,7 +338,7 @@ test("the create form guards changed fields and selected photos, then clears on 
 	await expect.poll(() => draftIsProtected(page)).toBe(false);
 	const date = page.getByLabel("Event date *", { exact: true });
 	const original = await date.inputValue();
-	await date.fill("2027-01-01");
+	await date.fill("2000-01-01");
 	await expect.poll(() => draftIsProtected(page)).toBe(true);
 	await date.fill(original);
 	await expect.poll(() => draftIsProtected(page)).toBe(false);
